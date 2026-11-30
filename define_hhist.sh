@@ -10,7 +10,7 @@ HIST_DIR=~/history
 HISTFILE=${HIST_DIR}/default
 HISTSIZE=10000
 HISTCONTROL=ignoreboth:erasedups
-HISTIGNORE="hhist *:ls *:ll*"
+HISTIGNORE="hhist *:pwd"
 #HISTTIMEFORMAT="%F %T "
 unset HISTTIMEFORMAT
 
@@ -33,6 +33,7 @@ function hhist() {
   #
   case "$1" in
     set)
+      # Sets HISTFILE, creating if it does not exist
       if [[ -n "$2" ]]; then
         histfile=${2}
         HISTFILE=${HIST_DIR}/${histfile}
@@ -49,32 +50,40 @@ function hhist() {
       return
       ;;
     get)
+      # Shows current HISTFILE
       echo "..hhist: HISTFILE=$HISTFILE"
       ;;
     a)
+      # Append current history to HISTFILE
       echo "..hhist: appending history to ${HISTFILE}"
       history -a
       ;;
     r)
+      # Restore contents of HISTFILE to current history
       echo "..hhist: restoring history from ${HISTFILE}"
       history -r
       ;;
     l)
+      # Show info about current HISTFILE
       wc ${HISTFILE}
       ls -l ${HISTFILE}
       ;;
     ls)
+      # Brief list of all existing HISTFILEs
       echo "..hhist: available histories in $HIST_DIR:"
       ls ${HIST_DIR}
       ;;
     ll)
+      # Longer list of all existing HISTFILEs
       echo "..hhist: available histories in $HIST_DIR"
       ls -l ${HIST_DIR}
       ;;
     cat)
+      # List contents of current HISTFILE
       cat ${HISTFILE}
       ;;
     tail)
+      # Tail contents of current HISTFILE
       tail -25 ${HISTFILE}
       ;;
     *)
